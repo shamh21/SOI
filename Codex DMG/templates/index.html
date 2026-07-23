@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#070809">
+    <meta name="color-scheme" content="dark">
+    <meta name="application-name" content="Codex">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Codex">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Codex iPhone</title>
+    <link rel="manifest" href="{{ url_for('manifest') }}">
+    <link rel="icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="{{ url_for('static', filename='splash/apple-splash-1080x2340.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2340x1080.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="{{ url_for('static', filename='splash/apple-splash-750x1334.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-1334x750.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="{{ url_for('static', filename='splash/apple-splash-1125x2436.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2436x1125.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="{{ url_for('static', filename='splash/apple-splash-1170x2532.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2532x1170.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="{{ url_for('static', filename='splash/apple-splash-1179x2556.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2556x1179.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="{{ url_for('static', filename='splash/apple-splash-828x1792.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-1792x828.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="{{ url_for('static', filename='splash/apple-splash-1242x2688.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2688x1242.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="{{ url_for('static', filename='splash/apple-splash-1284x2778.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2778x1284.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="{{ url_for('static', filename='splash/apple-splash-1290x2796.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2796x1290.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 780px) and (device-height: 360px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2340x1080.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 667px) and (device-height: 375px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-1334x750.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 812px) and (device-height: 375px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2436x1125.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 844px) and (device-height: 390px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2532x1170.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 852px) and (device-height: 393px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2556x1179.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 896px) and (device-height: 414px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-1792x828.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 896px) and (device-height: 414px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2688x1242.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 926px) and (device-height: 428px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2778x1284.png') }}">
+    <link rel="apple-touch-startup-image" media="screen and (device-width: 932px) and (device-height: 430px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="{{ url_for('static', filename='splash/apple-splash-2796x1290.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <div class="codex-app" data-view="{{ initial_view }}">
+      <header class="topbar">
+        <button class="icon-button mobile-only" type="button" data-action="toggle-threads" aria-label="Threads" title="Threads">
+          <span class="icon icon-menu" aria-hidden="true"></span>
+        </button>
+        <div class="brand">
+          <img src="{{ url_for('static', filename='icons/icon-192.png') }}" alt="" width="36" height="36">
+          <div>
+            <p>Codex</p>
+            <span id="connectionStatus">Connecting</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="diagnostics-link" href="{{ url_for('diagnostics_dmg') }}">Diagnostics</a>
+          <button class="icon-button" type="button" data-action="refresh" aria-label="Refresh" title="Refresh">
+            <span class="icon icon-refresh" aria-hidden="true"></span>
+          </button>
+          <button class="icon-button mobile-only" type="button" data-action="toggle-detail" aria-label="Details" title="Details">
+            <span class="icon icon-panel" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <aside class="thread-rail" id="threadRail">
+        <div class="rail-head">
+          <div>
+            <p class="label">Workspace</p>
+            <strong id="workspaceName">{{ default_cwd }}</strong>
+          </div>
+          <button type="button" class="primary small" data-action="new-thread">New</button>
+        </div>
+        <label class="search-box">
+          <span>Search</span>
+          <input id="threadSearch" type="search" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="thread-list" id="threadList"></div>
+      </aside>
+
+      <main class="conversation">
+        <section class="pair-panel" id="pairPanel" hidden>
+          <div>
+            <p class="label">Direct local access</p>
+            <h1>Codex is available on this device</h1>
+            <p class="muted">No pairing token is required. Token pairing is only used if the server is explicitly started in token-auth mode.</p>
+          </div>
+          <form id="pairForm" class="pair-form">
+            <input id="pairToken" type="password" autocomplete="one-time-code" placeholder="Pairing token">
+            <button type="submit" class="primary">Pair</button>
+          </form>
+          <dl class="target-facts">
+            <div><dt>Endpoint</dt><dd>{{ target.primary_url }}</dd></div>
+            <div><dt>Mode</dt><dd>Full access without pairing</dd></div>
+            <div><dt>Auth</dt><dd>{{ pairing.mode }}</dd></div>
+          </dl>
+          <section class="access-panel compact" aria-label="Full Access">
+            <div>
+              <p class="label">Full Access</p>
+              <strong>Internet and files enabled immediately</strong>
+            </div>
+            <div class="access-grid">
+              <div><span>Internet</span><strong>Ready</strong></div>
+              <div><span>Host files</span><strong>Unrestricted</strong></div>
+              <div><span>iPhone files</span><strong>Host bridge</strong></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="thread-stage" id="threadStage" hidden>
+          <div class="thread-title-row">
+            <div>
+              <p class="label">Active thread</p>
+              <h1 id="threadTitle">New Codex thread</h1>
+            </div>
+            <div class="mode-pills">
+              <span id="modelPill">Host default</span>
+              <span>Full access</span>
+              <button class="mobile-only" type="button" data-action="toggle-detail">
+                <span class="icon icon-panel" aria-hidden="true"></span>
+                Details
+              </button>
+            </div>
+          </div>
+          <section class="access-panel" id="accessPanel" aria-label="iPhone Files Workspace">
+            <div class="access-heading">
+              <div>
+                <p class="label">iPhone Files</p>
+                <strong id="accessStatus">Phone workspace first</strong>
+              </div>
+              <div class="access-actions">
+                <button type="button" class="secondary small" data-action="probe-internet">
+                  <span class="icon icon-globe" aria-hidden="true"></span>
+                  Internet
+                </button>
+                <button type="button" class="primary small" data-action="upload-files">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Files
+                </button>
+                <button id="uploadFolderButton" type="button" class="secondary small" data-action="upload-folder">
+                  <span class="icon icon-folder" aria-hidden="true"></span>
+                  Folder
+                </button>
+                <button id="syncGrantedButton" type="button" class="secondary small" data-action="sync-granted-files">
+                  <span class="icon icon-refresh" aria-hidden="true"></span>
+                  Sync
+                </button>
+                <button id="captureCameraButton" type="button" class="secondary small" data-action="capture-camera">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Camera
+                </button>
+                <button id="videoCaptureButton" type="button" class="secondary small" data-action="video-capture">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Video
+                </button>
+                <button id="documentScanButton" type="button" class="secondary small" data-action="document-scan">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Scan
+                </button>
+                <button id="photoLibraryButton" type="button" class="secondary small" data-action="photo-library">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Photos
+                </button>
+                <button id="photoLibraryCatalogButton" type="button" class="secondary small" data-action="photos-library-export">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Photo catalog
+                </button>
+                <button id="photoExportButton" type="button" class="secondary small" data-action="photos-export">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Export photos
+                </button>
+                <button id="clipboardButton" type="button" class="secondary small" data-action="clipboard-import">
+                  <span class="icon icon-panel" aria-hidden="true"></span>
+                  Clipboard
+                </button>
+                <button id="deviceProfileButton" type="button" class="secondary small" data-action="device-profile">
+                  <span class="icon icon-panel" aria-hidden="true"></span>
+                  Device
+                </button>
+                <button id="locationButton" type="button" class="secondary small" data-action="location-import">
+                  <span class="icon icon-globe" aria-hidden="true"></span>
+                  Location
+                </button>
+                <button id="contactsButton" type="button" class="secondary small" data-action="contacts-import">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Contacts
+                </button>
+                <button id="contactsAllButton" type="button" class="secondary small" data-action="contacts-all-export">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  All contacts
+                </button>
+                <button id="microphoneButton" type="button" class="secondary small" data-action="microphone-capture">
+                  <span class="icon icon-panel" aria-hidden="true"></span>
+                  Mic
+                </button>
+                <button id="mediaLibraryButton" type="button" class="secondary small" data-action="media-library">
+                  <span class="icon icon-panel" aria-hidden="true"></span>
+                  Media
+                </button>
+                <button id="bluetoothScanButton" type="button" class="secondary small" data-action="bluetooth-scan">
+                  <span class="icon icon-globe" aria-hidden="true"></span>
+                  Bluetooth
+                </button>
+                <button id="localNetworkScanButton" type="button" class="secondary small" data-action="local-network-scan">
+                  <span class="icon icon-globe" aria-hidden="true"></span>
+                  LAN scan
+                </button>
+                <button id="sensorsButton" type="button" class="secondary small" data-action="sensors-capture">
+                  <span class="icon icon-globe" aria-hidden="true"></span>
+                  Sensors
+                </button>
+                <button id="calendarButton" type="button" class="secondary small" data-action="calendar-export">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Calendar
+                </button>
+                <button id="remindersButton" type="button" class="secondary small" data-action="reminders-export">
+                  <span class="icon icon-file" aria-hidden="true"></span>
+                  Reminders
+                </button>
+                <button id="torchButton" type="button" class="secondary small" data-action="torch-toggle">
+                  <span class="icon icon-globe" aria-hidden="true"></span>
+                  Torch
+                </button>
+                <button id="brightnessButton" type="button" class="secondary small" data-action="brightness-toggle">
+                  <span class="icon icon-panel" aria-hidden="true"></span>
+                  Bright
+                </button>
+                <button id="keepAwakeButton" type="button" class="secondary small" data-action="keep-awake-toggle">
+                  <span class="icon icon-refresh" aria-hidden="true"></span>
+                  Awake
+                </button>
+                <button type="button" class="secondary small" data-action="reveal-iphone-files">
+                  <span class="icon icon-panel" aria-hidden="true"></span>
+                  Open
+                </button>
+                <input id="iphoneFileInput" type="file" multiple hidden>
+                <input id="iphoneDirectoryInput" type="file" multiple webkitdirectory directory hidden>
+              </div>
+            </div>
+            <div class="access-grid">
+              <div><span>Internet</span><strong id="internetStatus">Enabled</strong></div>
+              <div><span>Host files</span><strong id="hostFilesStatus">Unrestricted</strong></div>
+              <div><span>iPhone files</span><strong id="iphoneFilesStatus">Ready</strong></div>
+              <div><span>Phone session</span><strong id="iphoneSessionStatus">No heartbeat</strong></div>
+              <div><span>Approvals</span><strong id="approvalStatus">Never</strong></div>
+            </div>
+            <section class="iphone-workspace" id="fileBridgePanel" aria-label="iPhone workspace">
+              <div class="iphone-workspace-head">
+                <div>
+                  <p class="label">iPhone Workspace</p>
+                  <strong id="iphoneUploadRoot">Phone filesystem unlocked for Codex</strong>
+                  <small id="iphoneRuntimeState">Browser preview active. Native grants require the iPhone wrapper.</small>
+                  <div class="iphone-workspace-pulse" aria-label="iPhone workspace state">
+                    <div><span>Source</span><strong id="iphonePulseSource">Granted</strong></div>
+                    <div><span>Visible</span><strong id="iphonePulseVisible">0</strong></div>
+                    <div><span>Selected</span><strong id="iphonePulseSelected">0</strong></div>
+                    <div><span>Queued</span><strong id="iphonePulseQueued">0</strong></div>
+                    <div><span>Native</span><strong id="iphonePulseNative">Browser</strong></div>
+                  </div>
+                </div>
+                <div class="iphone-workspace-head-actions">
+                  <button type="button" class="primary small" data-action="upload-files">
+                    <span class="icon icon-file" aria-hidden="true"></span>
+                    Upload
+                  </button>
+                  <button id="workspaceFolderButton" type="button" class="secondary small" data-action="upload-folder">
+                    <span class="icon icon-folder" aria-hidden="true"></span>
+                    Folder
+                  </button>
+                </div>
+              </div>
+              <div class="iphone-workspace-tabs" id="iphoneWorkspaceTabs" role="tablist" aria-label="iPhone workspace sources">
+                <button type="button" class="active" data-iphone-source="granted">Granted <span data-source-count="granted">0</span></button>
+                <button type="button" data-iphone-source="app-documents">App Docs <span data-source-count="app-documents">0</span></button>
+                <button type="button" data-iphone-source="uploads">Uploads <span data-source-count="uploads">0</span></button>
+                <button type="button" data-iphone-source="exports">Cached <span data-source-count="exports">0</span></button>
+                <button type="button" data-iphone-source="media">Media <span data-source-count="media">0</span></button>
+                <button type="button" data-iphone-source="clipboard">Clipboard <span data-source-count="clipboard">0</span></button>
+              </div>
+              <div class="iphone-context-bar">
+                <strong id="iphoneWorkspaceSelection">0 selected</strong>
+                <div class="iphone-context-chips" id="iphoneContextChips"></div>
+                <div class="iphone-selection-actions">
+                  <button type="button" class="secondary small" data-action="workspace-select-visible">Select visible</button>
+                  <button type="button" class="secondary small" data-action="workspace-clear-selection">Clear</button>
+                </div>
+              </div>
+              <div class="iphone-workspace-toolbar">
+                <input id="iphoneWorkspaceSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Filter iPhone files">
+                <div class="iphone-file-actions">
+                  <button type="button" class="primary small" data-action="workspace-unleash-context">Unleash with Codex</button>
+                  <button type="button" class="secondary small" data-action="workspace-preview">Preview</button>
+                  <button type="button" class="secondary small" data-action="use-iphone-files">Use in prompt</button>
+                  <details class="iphone-more-actions">
+                    <summary>More</summary>
+                    <div>
+                      <button type="button" class="secondary small" data-action="workspace-save-to-phone">Save to phone</button>
+                      <button type="button" class="secondary small" data-action="workspace-export-from-phone">Export from phone</button>
+                      <button type="button" class="secondary small" data-action="workspace-refresh-all">Refresh all</button>
+                      <button type="button" class="secondary small" data-action="workspace-refresh-grants">Refresh grant</button>
+                      <button type="button" class="secondary small" data-action="workspace-sync-grant">Sync grant</button>
+                      <button type="button" class="secondary small" data-action="workspace-refresh-app-documents">Refresh app docs</button>
+                      <button type="button" class="secondary small" data-action="workspace-edit-text">Edit text</button>
+                      <button type="button" class="secondary small" data-action="workspace-move">Move</button>
+                      <button type="button" class="secondary small danger" data-action="workspace-delete">Delete</button>
+                    </div>
+                  </details>
+                </div>
+              </div>
+              <div class="iphone-workspace-body">
+                <div class="file-list" id="iphoneFileList"></div>
+                <aside class="iphone-preview-panel" aria-label="iPhone file preview">
+                  <div>
+                    <p class="label">Preview</p>
+                    <strong id="iphonePreviewTitle">No file selected</strong>
+                  </div>
+                  <pre id="iphonePreviewBody">Select a received file to preview it, or export a phone file first.</pre>
+                </aside>
+              </div>
+            </section>
+            <section class="command-bridge" id="commandBridgePanel" aria-label="Run on iPhone" hidden>
+              <div class="command-bridge-head">
+                <div>
+                  <p class="label">Run on iPhone</p>
+                  <strong id="iphoneCommandStatus">Waiting for foreground wrapper</strong>
+                </div>
+                <button type="button" class="secondary small" data-action="refresh-iphone-commands">Refresh</button>
+              </div>
+              <div class="command-controls">
+                <select id="iphoneCommandSelect" aria-label="iPhone command">
+                  <option value="device-profile">Device profile</option>
+                  <option value="location">Location</option>
+                  <option value="clipboard">Clipboard</option>
+                  <option value="set-clipboard">Set clipboard</option>
+                  <option value="set-clipboard-url">Copy URL</option>
+                  <option value="set-clipboard-file">Copy file</option>
+                  <option value="export-file">Export file</option>
+                  <option value="save-file">Save file</option>
+                  <option value="app-documents-list">App files</option>
+                  <option value="app-documents-export">Export app file</option>
+                  <option value="app-documents-delete">Delete app file</option>
+                  <option value="granted-files-list">Granted files</option>
+                  <option value="granted-files-resync">Resync grants</option>
+                  <option value="granted-files-clear">Clear grants</option>
+                  <option value="granted-files-save">Save to grant</option>
+                  <option value="granted-files-export">Export from grant</option>
+                  <option value="granted-files-write-text">Write grant text</option>
+                  <option value="granted-files-append-text">Append grant text</option>
+                  <option value="granted-files-mkdir">Mkdir in grant</option>
+                  <option value="granted-files-delete">Delete in grant</option>
+                  <option value="granted-files-move">Move in grant</option>
+                  <option value="save-media">Save media</option>
+                  <option value="open-url">Open URL</option>
+                  <option value="run-shortcut">Shortcut</option>
+                  <option value="share-text">Share text</option>
+                  <option value="dial-phone">Phone</option>
+                  <option value="compose-sms">SMS</option>
+                  <option value="compose-email">Email</option>
+                  <option value="authenticate-owner">Authenticate</option>
+                  <option value="open-settings">Settings</option>
+                  <option value="notify">Notify</option>
+                  <option value="vibrate">Vibrate</option>
+                  <option value="speak-text">Speak</option>
+                  <option value="play-audio">Play audio</option>
+                  <option value="screen-snapshot">Screen</option>
+                  <option value="webview-reload">Web reload</option>
+                  <option value="webview-navigate">Web navigate</option>
+                  <option value="webview-evaluate">Web JS</option>
+                  <option value="fetch-url">Fetch URL</option>
+                  <option value="http-request">HTTP request</option>
+                  <option value="network-probe">Network probe</option>
+                  <option value="local-network-scan">LAN scan</option>
+                  <option value="sensors">Sensors</option>
+                  <option value="calendar">Calendar</option>
+                  <option value="reminders">Reminders</option>
+                  <option value="add-calendar-event">Add event</option>
+                  <option value="add-reminder">Add reminder</option>
+                  <option value="update-calendar-event">Update event</option>
+                  <option value="delete-calendar-event">Delete event</option>
+                  <option value="update-reminder">Update reminder</option>
+                  <option value="delete-reminder">Delete reminder</option>
+                  <option value="camera">Camera</option>
+                  <option value="video">Video</option>
+                  <option value="document-scan">Scan</option>
+                  <option value="photos">Photos</option>
+                  <option value="photos-library">Photo catalog</option>
+                  <option value="photos-export">Export photos</option>
+                  <option value="update-photos">Update photos</option>
+                  <option value="delete-photos">Delete photos</option>
+                  <option value="create-photo-album">Create album</option>
+                  <option value="update-photo-album">Update album</option>
+                  <option value="delete-photo-album">Delete album</option>
+                  <option value="add-photos-to-album">Add to album</option>
+                  <option value="remove-photos-from-album">Remove from album</option>
+                  <option value="contacts">Contacts</option>
+                  <option value="contacts-all">All contacts</option>
+                  <option value="add-contact">Add contact</option>
+                  <option value="update-contact">Update contact</option>
+                  <option value="delete-contact">Delete contact</option>
+                  <option value="microphone">Mic</option>
+                  <option value="media-library">Media library</option>
+                  <option value="play-media-item">Play media item</option>
+                  <option value="media-control">Media control</option>
+                  <option value="bluetooth-scan">Bluetooth scan</option>
+                  <option value="torch-toggle">Torch</option>
+                  <option value="brightness-toggle">Bright</option>
+                  <option value="keep-awake-toggle">Awake</option>
+                </select>
+                <button type="button" class="primary small" data-action="enqueue-iphone-command">Queue</button>
+                <button type="button" class="secondary small" data-action="enqueue-iphone-snapshot">Snapshot</button>
+                <button type="button" class="secondary small" data-action="enqueue-iphone-sweep">Sweep</button>
+              </div>
+              <input id="iphoneCommandText" type="text" autocomplete="off" spellcheck="true" placeholder="Command text">
+              <div class="command-lists">
+                <div>
+                  <span>Pending</span>
+                  <div class="command-list" id="iphoneCommandPending"></div>
+                </div>
+                <div>
+                  <span>History</span>
+                  <div class="command-list" id="iphoneCommandHistory"></div>
+                </div>
+              </div>
+            </section>
+          </section>
+          <div class="transcript" id="transcript" aria-live="polite"></div>
+        </section>
+
+        <form class="composer" id="composer">
+          <textarea id="promptInput" rows="1" placeholder="Ask Codex to edit, inspect, run, or explain..." spellcheck="true"></textarea>
+          <div class="composer-actions">
+            <button type="button" class="secondary" id="interruptButton" disabled>Stop</button>
+            <button type="submit" class="primary" id="sendButton">Send</button>
+          </div>
+        </form>
+      </main>
+
+      <aside class="detail-pane" id="detailPane">
+        <div class="tabs" role="tablist">
+          <button type="button" class="active" data-tab="activity">Activity</button>
+          <button type="button" data-tab="terminal">Terminal</button>
+          <button type="button" data-tab="diff">Diff</button>
+          <button type="button" data-tab="hostfs">Host FS</button>
+          <button type="button" data-tab="iphoneops">iPhone Ops</button>
+        </div>
+        <div class="pane-content active" id="activityPane"></div>
+        <div class="pane-content terminal-pane" id="terminalPane">
+          <section class="host-shell-panel" aria-label="Host shell">
+            <div>
+              <p class="label">Host shell</p>
+              <strong id="hostShellStatus">Ready</strong>
+            </div>
+            <input id="hostShellCwd" type="text" autocomplete="off" spellcheck="false" placeholder="/Users/hishamhassan/Documents/Codex DMG">
+            <textarea id="hostShellCommand" rows="4" spellcheck="false" placeholder="pwd && uname -a"></textarea>
+            <div class="host-shell-actions">
+              <button type="button" class="primary small" data-action="host-shell-run">Run</button>
+              <button type="button" class="secondary small" data-action="host-shell-clear">Clear</button>
+            </div>
+            <pre class="host-shell-output" id="hostShellOutput"></pre>
+          </section>
+          <div class="terminal-events" id="terminalEventList"></div>
+        </div>
+        <div class="pane-content" id="diffPane"></div>
+        <div class="pane-content host-fs-pane" id="hostfsPane">
+          <section class="host-fs-panel" aria-label="Host filesystem">
+            <div>
+              <p class="label">Host filesystem</p>
+              <strong id="hostFsStatus">Ready</strong>
+            </div>
+            <input id="hostFsPath" type="text" autocomplete="off" spellcheck="false" placeholder="/Users/hishamhassan/Documents/Codex DMG">
+            <div class="host-fs-actions">
+              <button type="button" class="secondary small" data-action="host-fs-list">List</button>
+              <button type="button" class="secondary small" data-action="host-fs-read">Read</button>
+              <button type="button" class="secondary small" data-action="host-fs-download">Download</button>
+            </div>
+            <textarea id="hostFsContent" rows="6" spellcheck="false" placeholder="Text for write or append"></textarea>
+            <input id="hostFsTarget" type="text" autocomplete="off" spellcheck="false" placeholder="Target path for mkdir, move, or copy">
+            <div class="host-fs-actions">
+              <button type="button" class="primary small" data-action="host-fs-write">Write</button>
+              <button type="button" class="secondary small" data-action="host-fs-append">Append</button>
+              <button type="button" class="secondary small" data-action="host-fs-mkdir">Mkdir</button>
+              <button type="button" class="secondary small" data-action="host-fs-copy">Copy</button>
+              <button type="button" class="secondary small" data-action="host-fs-move">Move</button>
+              <button type="button" class="secondary small danger" data-action="host-fs-delete">Delete</button>
+            </div>
+            <div class="host-fs-list" id="hostFsList"></div>
+            <pre class="host-fs-preview" id="hostFsPreview"></pre>
+          </section>
+        </div>
+        <div class="pane-content iphone-ops-pane" id="iphoneopsPane">
+          <section class="iphone-ops-panel" aria-label="iPhone operations">
+            <div>
+              <p class="label">iPhone operations</p>
+              <strong id="iphoneOpsStatus">Ready</strong>
+            </div>
+            <input id="iphoneOpsDevice" type="text" autocomplete="off" spellcheck="false" placeholder="Device name or UDID">
+            <input id="iphoneOpsBundle" type="text" autocomplete="off" spellcheck="false" placeholder="local.codex.iphone">
+            <input id="iphoneOpsTeam" type="text" autocomplete="off" spellcheck="false" placeholder="Apple team ID">
+            <div class="iphone-ops-actions">
+              <button type="button" class="secondary small" data-action="iphone-ops-status">Status</button>
+              <button type="button" class="secondary small" data-action="iphone-ops-save">Save</button>
+              <button type="button" class="secondary small" data-action="iphone-ops-signing">Signing</button>
+              <button type="button" class="secondary small" data-action="iphone-ops-preflight">Preflight</button>
+              <button type="button" class="secondary small" data-action="iphone-ops-diagnose">Diagnose</button>
+              <button type="button" class="secondary small" data-action="iphone-ops-recover">Recover</button>
+              <button type="button" class="secondary small" data-action="iphone-ops-pair">Pair</button>
+              <button type="button" class="secondary small" data-action="iphone-ops-watch">Watch</button>
+              <button type="button" class="secondary small" data-action="iphone-ops-watch-stop">Stop Watch</button>
+              <button type="button" class="primary small" data-action="iphone-ops-install">Install</button>
+              <button type="button" class="secondary small" data-action="iphone-ops-launch">Launch</button>
+            </div>
+            <pre class="iphone-ops-output" id="iphoneOpsOutput"></pre>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      window.CODEX_IPHONE_CONFIG = {
+        target: {{ target | tojson }},
+        pairing: {{ pairing | tojson }},
+        defaultCwd: {{ default_cwd | tojson }},
+        bootstrapToken: {{ bootstrap_token | tojson }}
+      };
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

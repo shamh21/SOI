@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#070809">
+    <meta name="color-scheme" content="dark">
+    <title>Codex Diagnostics</title>
+    <link rel="icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  </head>
+  <body>
+    <main class="diagnostics-shell">
+      <header class="diagnostics-header">
+        <div>
+          <p class="label">{{ target.device_name }}</p>
+          <h1>{{ verdict.title }}</h1>
+          <p class="muted">{{ verdict.detail }}</p>
+        </div>
+        <a class="primary link-button" href="{{ url_for('index') }}">Codex</a>
+      </header>
+
+      <section class="diagnostic-grid">
+        <article>
+          <span>Endpoint</span>
+          <strong>{{ target.primary_url }}</strong>
+        </article>
+        <article>
+          <span>Version</span>
+          <strong>{{ report.app.summary.version if report.app else "Pending" }}</strong>
+        </article>
+        <article>
+          <span>DMG verify</span>
+          <strong>{{ "Pass" if report.dmg_verify_ok else "Fail" }}</strong>
+        </article>
+        <article>
+          <span>App Gatekeeper</span>
+          <strong>{{ "Accepted" if report.app and report.app.spctl.accepted else "Missing" }}</strong>
+        </article>
+      </section>
+
+      {% if report.errors %}
+        <section class="diagnostic-card alert">
+          <h2>Errors</h2>
+          <ul>
+            {% for error in report.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      <section class="diagnostic-card">
+        <h2>Source</h2>
+        <dl class="diagnostic-list">
+          <div><dt>Image</dt><dd>{{ report.path or default_path }}</dd></div>
+          <div><dt>SHA-256</dt><dd>{{ report.file.sha256 if report.file else "missing" }}</dd></div>
+          <div><dt>Size</dt><dd>{{ report.file.size if report.file else "missing" }}</dd></div>
+          <div><dt>Signer</dt><dd>{{ report.dmg_codesign.TeamIdentifier if report.dmg_codesign else "missing" }}</dd></div>
+        </dl>
+      </section>
+
+      {% if report.app %}
+        <section class="diagnostic-card">
+          <h2>App Bundle</h2>
+          <dl class="diagnostic-list">
+            <div><dt>Name</dt><dd>{{ report.app.summary.display_name }}</dd></div>
+            <div><dt>Bundle</dt><dd>{{ report.app.summary.bundle_id }}</dd></div>
+            <div><dt>Version</dt><dd>{{ report.app.summary.version }} ({{ report.app.summary.build }})</dd></div>
+            <div><dt>Signature Team</dt><dd>{{ report.app.codesign.TeamIdentifier }}</dd></div>
+            <div><dt>Authority</dt><dd>{{ report.app.codesign.Authority | join(" / ") }}</dd></div>
+            <div><dt>Chromium</dt><dd>{{ report.app.summary.chromium_version or "n/a" }}</dd></div>
+          </dl>
+        </section>
+      {% endif %}
+
+      <details class="diagnostic-card">
+        <summary>Raw Report</summary>
+        <pre>{{ report | json_pretty }}</pre>
+      </details>
+    </main>
+  </body>
+</html>

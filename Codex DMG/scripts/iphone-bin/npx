@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+REAL_NPX="${REAL_NPX:-/Applications/Codex.app/Contents/Resources/cua_node/bin/npx}"
+NODE_BIN="${NODE_BIN:-/Applications/Codex.app/Contents/Resources/cua_node/bin/node}"
+PROXY_LOG="${CODEX_IPHONE_NPX_PROXY_LOG:-$HOME/Library/Application Support/CodexIPhoneTarget/logs/npx-proxy.log}"
+export CODEX_IPHONE_NPX_PROXY_LOG="$PROXY_LOG"
+export NPM_CONFIG_CACHE="${NPM_CONFIG_CACHE:-$HOME/Library/Application Support/CodexIPhoneTarget/npm-cache}"
+export NPM_CONFIG_UPDATE_NOTIFIER="${NPM_CONFIG_UPDATE_NOTIFIER:-false}"
+
+if [ "$#" -ge 3 ] && [ "$1" = "-y" ] && [ "$2" = "xcodebuildmcp@latest" ] && [ "$3" = "mcp" ]; then
+  CACHE_ROOT="${NPM_CONFIG_CACHE:-$HOME/.npm}"
+  XCODE_MCP_CLI=$(find "$CACHE_ROOT/_npx" -path '*/node_modules/xcodebuildmcp/build/cli.js' -print -quit 2>/dev/null || true)
+  if [ -n "$XCODE_MCP_CLI" ]; then
+    printf '%s intercept xcodebuildmcp mcp mode=direct node=%s cli=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$NODE_BIN" "$XCODE_MCP_CLI" >>"$PROXY_LOG" 2>/dev/null || true
+    exec "$NODE_BIN" "$SCRIPT_DIR/xcodebuildmcp_mcp_adapter.mjs" "$NODE_BIN" "$XCODE_MCP_CLI" mcp
+  fi
+  printf '%s intercept xcodebuildmcp mcp mode=npx node=%s real_npx=%s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$NODE_BIN" "$REAL_NPX" >>"$PROXY_LOG" 2>/dev/null || true
+  exec "$NODE_BIN" "$SCRIPT_DIR/xcodebuildmcp_mcp_adapter.mjs" "$REAL_NPX" "$@"
+fi
+
+exec "$REAL_NPX" "$@"

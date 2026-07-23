@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Codex</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Codex iPhone Documents</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.item</string>
+				<string>public.content</string>
+				<string>public.data</string>
+				<string>public.folder</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>CodexFallbackEndpoints</key>
+	<string>$(CODEX_FALLBACK_ENDPOINTS)</string>
+	<key>CodexPrimaryEndpoint</key>
+	<string>$(CODEX_PRIMARY_ENDPOINT)</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<true/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_http._tcp</string>
+		<string>_https._tcp</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Codex connects to the local iPhone Pro endpoint on your private network.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Codex can capture photos, record video, or scan documents and upload them to the local Mac-side Codex runtime when you tap Camera, Video, or Scan.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Codex can import selected photos and videos or export a granted photo-library catalog to the local Mac-side Codex runtime when you use Photos controls.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Codex can save host-provided images and videos into Photos when you run Save media.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Codex can upload your current location to the local Mac-side Codex runtime when you tap Location.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Codex can import selected contacts, export all granted contacts, or create contacts through the local Mac-side Codex runtime when you use Contacts controls.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Codex can record audio clips or camera video audio and upload them to the local Mac-side Codex runtime when you tap Mic or Video.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Codex can capture a short motion sensor snapshot and upload it to the local Mac-side Codex runtime when you tap Sensors.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Codex can catalog the local media library and control foreground media playback when you use Media controls.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Codex can scan nearby Bluetooth Low Energy peripherals and upload the scan results to the local Mac-side Codex runtime when you use Bluetooth.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Codex can scan nearby Bluetooth Low Energy peripherals and upload the scan results to the local Mac-side Codex runtime when you use Bluetooth.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Codex can ask Face ID to confirm the device owner before running sensitive foreground phone-control commands.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Codex can export calendar events to the local Mac-side Codex runtime when you tap Calendar.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Codex can export calendar events to the local Mac-side Codex runtime when you tap Calendar.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Codex can export reminders to the local Mac-side Codex runtime when you tap Reminders.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Codex can export reminders to the local Mac-side Codex runtime when you tap Reminders.</string>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UISupportsDocumentBrowser</key>
+	<false/>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>
